@@ -4,8 +4,8 @@ public class Knapsack
 {
 	public static void main(String[] args) 
 	{		
-		Scanner in = new Scanner(System.in);
 		int i;
+		try (Scanner in = new Scanner(System.in)) {
 		System.out.println("********* KNAPSACK PROBLEM *******");
 		System.out.println("Enter the total number of items: ");
 		int n = in.nextInt();
@@ -20,7 +20,6 @@ public class Knapsack
 			p[i] = in.nextFloat();
 		System.out.println("Enter the knapsack capacity: ");
 		int m= in.nextInt();
-		in.close();
 		for(i=1;i<=n;i++)
 			ratio[i]=p[i]/w[i];
 		System.out.println("Information about knapsack problem are");
@@ -31,7 +30,7 @@ public class Knapsack
 		displayinfo(n,w,p,ratio);
 		knapsack(m,n,w,p);
 		System.out.println("*************************************");
-		
+		}
 	}
 
 	static void displayinfo(int n,float w[],float p[],float ratio[])
@@ -74,7 +73,7 @@ public class Knapsack
 		float x[]=new float[n+1];
 		float tp=0; //total profit
 		int i;
-		int u = m;
+		int u = m; //Max Weight
 		for(i=1; i<=n; i++)
 			x[i]=0;
 		for(i=1; i<=n; i++)
